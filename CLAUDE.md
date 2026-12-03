@@ -4,6 +4,8 @@
 
 - **English only.** All written output: ADRs, docs, specs, tickets, commit messages, code comments, variable/function names. No exceptions.
 - **Extremely concise.** Sacrifice grammar for concision. Fragments over sentences.
+- **Commits:** [Conventional Commits](https://www.conventionalcommits.org/). Subject line only by default; add a body paragraph only if the *why* isn't obvious, kept to 1-2 short lines.
+- **Branches:** one per issue, `<type>/<issue-number>-<short-name>`, branched from up-to-date `main` and linked to its issue. Never commit to `main`. See `docs/agents/issue-tracker.md`.
 
 ## Agent skills
 

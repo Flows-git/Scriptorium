@@ -2,6 +2,35 @@
 
 Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
 
+## Ticket taxonomy
+
+| Kind | Title prefix | Issue type | Parent | Labels |
+| --- | --- | --- | --- | --- |
+| Spec | `[Spec] ` | `Feature` | none | - |
+| Implementation ticket | none | `Task` | its spec | - |
+| Bug | none | `Bug` | none | `bug` |
+
+- **Specs** describe a slice of the product: problem, user stories, decisions. Never implemented directly; they parent implementation tickets.
+- **Implementation tickets** are the units of work an agent picks up. Each names its spec as the parent (see **Make an issue a sub-issue of a parent**).
+- **Bugs** need no parent.
+
+Set the type at creation: `gh issue create --type Feature|Task|Bug ...`. On an existing issue: `gh issue edit <n> --type <name>`.
+
+All tickets: concise and human-readable. Short title, short body. No filler sections.
+
+## Branches
+
+One branch per issue. Never commit to `main`.
+
+- **Name**: `<type>/<issue-number>-<short-name>`, e.g. `feat/42-tag-filter`, `fix/58-empty-list-crash`, `docs/12-storage-adr`.
+- **Type**: Conventional Commits type matching the work. ADRs and any docs written to produce a spec use `docs/`, branched off and linked to that spec issue.
+- **Base**: always an up-to-date `main` (`git fetch origin && git switch -c <branch> origin/main`).
+- **Link to the issue**: create it through the issue so GitHub links them:
+  `gh issue develop <number> --base main --name <type>/<number>-<short-name> --checkout`
+  On an existing local branch: push it, then `gh issue develop <number> --branch <branch>`.
+
+Create the branch *before* starting implementation.
+
 ## Conventions
 
 - **Create an issue**: `gh issue create --title "..." --body "..."`. Use a heredoc for multi-line bodies.
